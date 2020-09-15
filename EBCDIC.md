@@ -1,0 +1,2 @@
+EBCDIC stands for Extended Binary Coded Decimal Interchange Code. This is similar to ASCII in the sense that it provides a table to help convert to binary and hexadecimal. However, it has different letters/characters to represent the same meaning than ASCII would.
+[EBCDIC Conversion Table](http://ascii-table.com/ebcdic-table.php#:~:text=EBCDIC%20which%20stands%20for%20the,are%20divided%20in%20two%20pieces.)
