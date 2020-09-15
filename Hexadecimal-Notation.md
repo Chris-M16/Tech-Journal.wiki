@@ -1,0 +1,1 @@
+Hexadecimal notation is a base 16 system. The digits used are form 0-9 and a-f. In certain programs using 0x to symbolize hexadecimal, or in the case of our class providing a h is enough to symbolize that it is hexadecimal.
