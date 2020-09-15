@@ -1,0 +1,1 @@
+Binary notation is a base 2 system, only using 0 & 1. To symbolize binary provide a b after the number has been written out.
