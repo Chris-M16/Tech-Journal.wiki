@@ -1,0 +1,1 @@
+The ping command was used to determine if you were capable of pinging another device on your network and see if it is connected or not.
