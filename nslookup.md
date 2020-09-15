@@ -1,0 +1,1 @@
+This command provides you with every IP address associated with the website URL, and provides the actual name of the website.
