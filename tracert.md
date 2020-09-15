@@ -1,0 +1,1 @@
+This command displays every router that is encountered with accessing the IP or website provided when entering in CMD. Each hop indicates another IP address.
