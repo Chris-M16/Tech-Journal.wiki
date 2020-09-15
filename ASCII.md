@@ -1,0 +1,2 @@
+ASCII stands for American Standard Code for Information Interchange. This provides us with the number notation for symbols and letters in the form of a table. This table provides us with binary and hexadecimal (the other two columns we are yet to get into). The table is also case sensitive, meaning A would have a different value from a.
+[ASCII Conversion Table](http://www.asciitable.com/)
