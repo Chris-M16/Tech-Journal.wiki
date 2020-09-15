@@ -1,0 +1,1 @@
+This command provides a vast array of information, we used it for finding the physical/MAC address, and the DNS Server.
