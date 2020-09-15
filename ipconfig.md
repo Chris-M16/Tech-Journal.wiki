@@ -1,0 +1,1 @@
+We used this command to find: the IPV4 Address, the Subnet Mask, and the Default Gateway.
