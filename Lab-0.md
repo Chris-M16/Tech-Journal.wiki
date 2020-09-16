@@ -1,0 +1,1 @@
+In this lab we set up a VPN on our personal device to connect to Champlain's cyber.local network. We than used two methods to connect to Virtual Machines on campus.
