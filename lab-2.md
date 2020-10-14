@@ -1,0 +1,1 @@
+In this lab we investigated different types of processors(CPU's). We looked at the CPU's in our personal devices, and researched them to get a better understanding. We also looked at two different processors used for PC's. One being Intel and the other being AMD. We compared and contrasted these processors. Looking at speed, cores, clock frequency, and cache.
