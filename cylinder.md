@@ -1,0 +1,1 @@
+A cylinder is one corresponding track on every surface of the hard drive.
