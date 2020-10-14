@@ -1,0 +1,1 @@
+A track is a circular path going around a singular disk. Information is stored here.
