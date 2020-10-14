@@ -1,0 +1,1 @@
+A sector is the smallest storage space on a disk/platter.
