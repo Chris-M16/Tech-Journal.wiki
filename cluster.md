@@ -1,0 +1,1 @@
+A cluster is the smallest amount of space saved for one file. It is also made up of a certain amount of sectors.
