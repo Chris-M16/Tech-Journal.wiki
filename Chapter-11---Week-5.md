@@ -11,6 +11,7 @@
 
 
 * **Troubleshooting Overview**
+
 Firstly before making any changes you must always consider corporate policies, procedures, and impacts before implementing changes. After this follow the steps below.
 1. Identify the problem. 
 2. Establish a theory of probable cause (question the obvious). 
