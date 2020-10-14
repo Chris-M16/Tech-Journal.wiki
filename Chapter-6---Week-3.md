@@ -7,6 +7,7 @@ Ram is volatile whereas Rom is not. RAM has way more features than ROM. Ram is d
 * **Planning A Memory Installation**
 
 Memory Module Types - There is an extensive list of memory options in modern day. Different types of DDR do not fit in other ones slots, also most people cannot tell a difference between any generation of DDR. Within the different DDR’s there are different speeds for each DDR, however as you go higher in DDR # the speed increases.
+
 Memory Features - Either the computer, or the motherboard documents will inform you of what features are supported. Once again there is a vast array of memory features that your either comply or do not.
 
 * **Windows Disk Caching**
