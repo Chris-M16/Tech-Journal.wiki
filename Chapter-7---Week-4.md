@@ -25,3 +25,17 @@
   * The main drawback to SSD’s is price 
   * SSHD has some flash memory integrated with a traditional mechanical drive.
   * SSHD’s are the best of both worlds, with fast access thanks to the SSD flash portion, and optimal storage due to the mechanical drive portion. Also price is not as harsh as normal SSD.
+
+* **Hard Drive Interfaces Overview**
+  * A hard drive system must have a set of rules in order to operate.
+  * These rules make up a standard called the interface that governs communication with the hard drive.	
+  * There are two major interfaces: Integrated Drive Electronics (IDE)/AT attachments (ATA)/Enhanced IDE (EIDE). The other being  Small Computer  System Interfaces (SCSI). IDE is the most common in home and office computers. SCSI is more commonly used in storage networks or with network servers.
+  * Parallel IDE, or Parallel ATA (PATA), supports only two devices, parallel SCSI supports more. However, the concept is the same. When multiple devices share the same bus, they have to wait their turn to access the bus, and there are configuration issues with which to contend
+  * The ATA serial device is known as a Serial ATA (SATA) device, and the SCSI serial device is known as a Serial Attached SCSI (SAS) device. SATA drives are used with laptops and PCs. 
+  * A serial architecture is a point-to-point bus in which each device has a single connection back to the controller. Bits are sent one at a time over a single link. More devices can attach to this type of architecture because it scales easily and is easy to configure.
+
+
+* **Fault Tolerance**
+  * A drive array involves using two or more hard drives configured for speed, redundancy, or both
+  * Redundant array of independent (or inexpensive) disks (RAID) allows reading from and writing to multiple hard drives for larger storage areas, better performance, and fault tolerance.
+  * Fault tolerance is the ability to continue functioning after a hardware or software failure.
