@@ -1,0 +1,1 @@
+This lab consisted of subnetting again like the previous two. There was not much new in this lab that I have not already documented in this tech journal.
