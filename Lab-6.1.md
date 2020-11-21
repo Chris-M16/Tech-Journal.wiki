@@ -1,0 +1,1 @@
+This lab was pretty straight forward. It consisted of us making subnet charts. This was somewhat new as we had to make 6 subnets all coming off of one set IP address. Not much was hard here. If I do have difficulties with subnetting, just access a CIDR chart.
