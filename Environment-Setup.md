@@ -7,7 +7,7 @@ The goals of the lab are below:
 * Configure a single Windows 10 Workstation to communicate with the Internet
 
 
-**Tricky Aspects:**
+### ## # **Tricky Aspects:**
 * Working in this firewall environment was new and confused me for quite some time in the beginning.
 * Remembering how to create new users and edit their permissions.
 * Working in the PfSense GUI.
