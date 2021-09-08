@@ -1,17 +1,19 @@
 In this first lab, we set up our virtual environment. This environment will be used a lot in the course of this semester.
 
+
+The goals of the lab are below:
+* Become familiar with your lab environment
+* Configure your own firewall that separates your student local area network from the other students in the class (SYS255-WAN)
+* Configure a single Windows 10 Workstation to communicate with the Internet
+
+
 **Tricky Aspects:**
     * Working in this firewall environment was new and confused me for quite some time in the beginning.
     * Remembering how to create new users and edit their permissions.
-    * Working in the PfSense GUI
+    * Working in the PfSense GUI.
 
 
-The goals of the lab are below:
-    * Become familiar with your lab environment
-    * Configure your own firewall that separates your student local area network from the other students in the class (SYS255-WAN)
-    * Configure a single Windows 10 Workstation to communicate with the Internet
-
-
+**Lab Process**
 
 
 *  **Firewall Setup**
