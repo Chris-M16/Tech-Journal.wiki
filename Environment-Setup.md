@@ -39,3 +39,8 @@ In this first lab, we set up our virtual environment. This environment will be u
 * Working in the PfSense GUI.
 
 ### Terms
+
+There were not any new terminologies introduced in this lab. However, there are some important terms to note.
+
+* **Network Adapter**  -  In this lab referring to the connections (WAN and LAN). These are used to connect devices and connect to the internet.
+* **Interfaces**  -  Used mainly in the setup of the firewall. In this sense, they meant configuring the interface of each network adapter. Meaning inputting important information needed to make the network adapters function.
