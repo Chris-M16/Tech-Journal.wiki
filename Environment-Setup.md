@@ -22,3 +22,14 @@ In this first lab, we set up our virtual environment. This environment will be u
 
     1. **Configuring the network adapter** in vcenter. This is the same as setting it up for the firewall. The only difference is there is only one network adapter. This is defaulted to WAN and needed to be changed to our custom LAN.
     2. **Changing Workstation Name.** This step is quite straightforward. 
+
+
+# Reflection
+
+## Tricky Aspects
+
+* Working in this firewall environment was new and confused me for quite some time in the beginning.
+* Remembering how to create new users and edit their permissions.
+* Working in the PfSense GUI.
+
+## Terms
