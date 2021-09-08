@@ -22,8 +22,13 @@ In this first lab, we set up our virtual environment. This environment will be u
 
     1. **Configuring the network adapter** in vcenter. This is the same as setting it up for the firewall. The only difference is there is only one network adapter. This is defaulted to WAN and needed to be changed to our custom LAN.
     2. **Changing Workstation Name.** This step is quite straightforward. Right-click on “This PC”, Click “Properties”, Click on “Change Settings”, Click “Change” next to “To rename this computer…”, Then type: wks01-"yourfirstname".
+    3. **Changing Network Configuration.** This step requires you to go to the IPv4 properties and input the information (IP, subnet mask, gateway, and DNS server).
 
 
+*  **PfSense GUI**
+
+    1. To access this you enter the IP address of the firewalls LAN. The login to the page uses the default username = admin , and the password = pfsense.
+    2. The inputs we made going through PfSense. leave the setting checked to override the DNS server on PPP/WAN, Hostname: fw1-"yourfirstname", Domain: "yourfirstname".local, Primary DNS: 8.8.8.8, RFC1918 Networks:  Uncheck "Block private networks from entering via WAN", and setting a root password.
 
 # Reflection
 
