@@ -6,7 +6,7 @@ The goals of the lab are below:
 * Configure a single Windows 10 Workstation to communicate with the Internet
 
 
-**Firewall Setup**
+1. **Firewall Setup**
 
 
-**Windows Workstation Setup**
+2. **Windows Workstation Setup**
