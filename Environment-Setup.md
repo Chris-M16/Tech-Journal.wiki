@@ -27,7 +27,7 @@ In this first lab, we set up our virtual environment. This environment will be u
 
 *  **PfSense GUI**
 
-    1. To access this you enter the IP address of the firewalls LAN. The login to the page uses the default username = admin , and the password = pfsense.
+    1. To access this you enter the IP address of the firewalls LAN on your web browser. The login to the page uses the default username = admin , and the password = pfsense.
     2. The inputs we made going through PfSense. leave the setting checked to override the DNS server on PPP/WAN, Hostname: fw1-"yourfirstname", Domain: "yourfirstname".local, Primary DNS: 8.8.8.8, RFC1918 Networks:  Uncheck "Block private networks from entering via WAN", and setting a root password.
 
 # Reflection
