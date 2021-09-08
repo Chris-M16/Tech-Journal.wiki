@@ -21,7 +21,8 @@ In this first lab, we set up our virtual environment. This environment will be u
 *  **Windows Workstation Setup**
 
     1. **Configuring the network adapter** in vcenter. This is the same as setting it up for the firewall. The only difference is there is only one network adapter. This is defaulted to WAN and needed to be changed to our custom LAN.
-    2. **Changing Workstation Name.** This step is quite straightforward. 
+    2. **Changing Workstation Name.** This step is quite straightforward. Right-click on “This PC”, Click “Properties”, Click on “Change Settings”, Click “Change” next to “To rename this computer…”, Then type: wks01-"yourfirstname".
+
 
 
 # Reflection
