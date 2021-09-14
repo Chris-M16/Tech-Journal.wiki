@@ -13,7 +13,7 @@ In this lab, we began to work in Windows Server. Here we worked with DNS(Domain 
 
 *  **Host and Network Configuration**
 
-    1. **Server Manager**. This opens up with the startup of the device. If for some reason it does not you can search for it on the device. This allows for us to configure things more conveniently.
+    1. **Server Manager**. This opens up with the startup of the device. If for some reason it does not you can search for it on the device. This allows us to configure things more conveniently.
     2. **Configuration**. From this interface, we configured our IPv4 properties. One important thing to note is that after doing this you may be prompted by windows asking if you want this device to be discoverable by other devices on the network, and you want to say **YES** to this. We also changed the timezone and the name of the device.
     3. **Testing Connection**. To confirm that we imputed the right information for IPv4 we tested if we could ping google.com.
 
