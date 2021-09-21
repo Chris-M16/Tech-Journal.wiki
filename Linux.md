@@ -7,12 +7,13 @@ The goal of this lab was to get some experience in Linux as well as set up our D
 
 *  **Networking**
 
-    1. Just like the past labs the first step when setting up a new server is to network it. This is done in vcenter. All you need to do is switch the network adapter from WAN to your custom LAN adapter.
+    Just like the past labs the first step when setting up a new server is to network it. This is done in vcenter. All you need to do is switch the network adapter from WAN to your custom LAN adapter.
 
 
 *  **Configuring Network Settings**
 
-This step could have been done in the config file. However, I found it easier to do in nmtui so the steps below are based on nmtui.
+    This step could have been done in the config file. However, I found it easier to do in nmtui so the steps below are based on nmtui.
+
 
     1. The first step is to check your network settings by entering **ifconfig**. In this, you should see two separate fields. The first is the one that we will be modifying.
     2. Next enter **nmtui** and select edit a connection. Choose the field mentioned before (ens192).
