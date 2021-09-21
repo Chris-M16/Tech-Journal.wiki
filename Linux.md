@@ -12,7 +12,7 @@ The goal of this lab was to get some experience in Linux as well as set up our D
 
 *  **Configuring Network Settings**
 
-This step could have been done in the config file. However, I found it easier to do in nmtui so the steps below are based off of nmtui.
+### This step could have been done in the config file. However, I found it easier to do in nmtui so the steps below are based off of nmtui.
 
     1. The first step is to check you network settings by entering **ifconfig**. In this you should see two seperate fields. The first is the one that we will be modifying.
     2. Next enter **nmtui** and select edit a connection. Choose the field mentioned before (ens192).
