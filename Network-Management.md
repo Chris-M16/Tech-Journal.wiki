@@ -59,9 +59,18 @@
 
 ***
 
-## Terms/Topics to Learn About
+
+## SNMP
+
+* SNMP stands for 'Simple Network Management Protocol'
+* SNMP is a protocol that lies on the Application Layer of the TCP/IP model.
+* The job of SNMP is to gather information regarding the activity of network devices. This information can be bytes, packets, packets transmitted, the connection speed between devices, and the number of connections a web server receives.
+* The way SNMP works is by sending messages, referred to as PDU's (protocol data units), to other devices on the network that will respond to these. These messages can be used to capture any data that the network administrator desires.
+
+Source: [https://www.helpsystems.com/resources/articles/snmp-basics-what-it-and-how-it-works](https://www.helpsystems.com/resources/articles/snmp-basics-what-it-and-how-it-works)
+
+## Terms/Topics that were unfamiliar
 
 
-1. 
-2. 
-3. 
+1. SNMP
+2. OpenSource Monitoring
