@@ -74,6 +74,6 @@
 ## Issues/Challenging Aspects
 
 
-    * The biggest issue I experienced with this lab was finding accurate documentation. This was only an issue in the beginning when I was trying to set up the network configuration and other basic starting steps.
-    * Also using adduser instead of useradd tripped me up at first.
-    * The trickiest part I did was join the device to the realm/domain. This was slightly different from the process on CentOS. You had to have different packages, and instead of entering two simple commands. We had to go into like three or four config files and change information around. However, I did get it all set up and everything functions properly. But I did not need to do this step at all.
+* The biggest issue I experienced with this lab was finding accurate documentation. This was only an issue in the beginning when I was trying to set up the network configuration and other basic starting steps.
+* Also using adduser instead of useradd tripped me up at first.
+* The trickiest part I did was join the device to the realm/domain. This was slightly different from the process on CentOS. You had to have different packages, and instead of entering two simple commands. We had to go into like three or four config files and change information around. However, I did get it all set up and everything functions properly. But I did not need to do this step at all.
