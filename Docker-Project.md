@@ -1,6 +1,6 @@
 # Main Build
 
-* **Initial PHP-Apache Setup**
+### **Initial PHP-Apache Setup**
   1. Create a directory to store this project in. (I created a directory called project in my root directory).
   2. Create your docker-compose.yml file in this directory. 
   3. I first started by setting up a PHP Apache container. This looked like the below (ignore the bullet points):
@@ -19,7 +19,7 @@
   7. After writing this file I went back to my project directory and ran 'sudo docker-compose up'. I then went to the webpage and refreshed and here I saw the message displayed.
 
 
-* **MySQL Database Setup**
+###  **MySQL Database Setup**
 
   1. First we have to go to the src directory and create a file called 'DockerFile'. Here we will put the below:
       * FROM php:8.0-apache
@@ -65,7 +65,7 @@
   5. After this if you run docker-compose and go to the website using port 8000 you will see that it displays a MySQL message.
 
 
-* **PHPMyAdmin Setup**
+###  **PHPMyAdmin Setup**
 
   1. Inside our docker-compose.yml file at the bottom of everything else we will add a new service. It looks like this:
       * phpmyadmin:
