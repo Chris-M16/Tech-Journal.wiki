@@ -52,9 +52,13 @@
     2. Now we need to setup our window devices to open with powershell and not cmd. To do so enter, 'Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true'. Follow up by entering, 'New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force'. This should now work.
     3. SSH into both windows devices to store the key on controller. 
     4. Then change our inventory.txt file to contain a new group called windows. In this group have both window devices. Below this create another group called, '[windows:vars]'. Below this have, 'ansible_shell_type=powershell'.
+    5. Then we should be able to run, 'ansible windows -i inventory.txt -m win_ping -u chris.mchugh-adm@chris.local --ask-pass'. This should look like the previous ping commands done.
+    6. Creating the windows_software.yml file. This should look just like the following [file](https://github.com/Chris-M16/Tech-Journal/blob/master/SYS265/controller01/ansible/roles/windows_software.yml)
+    7. Then run, 'ansible-playbook -i inventory.txt roles/windows_software.yml -u chris.mchugh-adm@chris.local --ask-pass'. After this you will have chocolatey installed. If this did not work you can go to each device and uninstall the chocolatey directory and then reinstall manually on each device.
 
 
 ## Issues/Challenging Aspects
 
 
-* 
+* Getting Chocolatey required us to manually install on each windows device which meant we had to uninstall other previous contents.
+* Getting webmin to work required us to change the os in the default webmin.yml file.
