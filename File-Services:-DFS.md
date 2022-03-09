@@ -33,15 +33,16 @@
 
 *  **Creating a folder in DFS Namespace**
 
-    1. 
-
-
-*  ****
-
-    1. 
+    1. Inside the namespace to the right you want to click 'Create a new folder'.
+    2. Name this folder 'SYS265' and add the following to the folder targets, '\\dfs1-chris\dfs1' & '\\dfs2-chris\dfs2'.
+    3. Answer Yes to the prompt regarding Replication.
+    4. All the information should be accurate. When prompted with Primary member select 'DFS1-yourname'.
+    5. Leave 'Full Mesh' selected.
+    6. Everything should return green checks at the end.
+    7. These should now all be accessible via your workstation. Aside from this we just tested how the shares worked. The most important test was modifying a share while one share was offline and then turning the share back on. This resulted in that share updating even though it was completely offline.
 
 
 ## Issues/Challenging Aspects
 
 
-* 
+* For whatever odd reason when creating the Namespace server my computer kept returning an error code saying it was unable to query something and the RPC server is unavailable. No matter what I, my professor, or anyone else tried it would not fix it. I rebuilt the environment on my own device and it worked perfectly. I presume it has to do with something between ad and mgmt. 
