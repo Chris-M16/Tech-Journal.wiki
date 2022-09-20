@@ -46,6 +46,22 @@ We had an issue where our switch had a password set to enter privileged mode so 
 ## Important Aspects to Remember
 
 * **Console access to Cisco MLS**
-    * 
+    * To open the console we will use Putty.
+    * After the switch has been powered on and connected to the computer open the device manager.
+    * In device manager drop-down Ports and look for 'USB Serial Port(COMx)' x is a number that varies. In our case it was COM3
+    * Open Putty and under connection select serial. 
+    * Enter the following into the serial section:
+        * 'Serial Line to Connect: COMx' where x is the corresponding value shown in the device manager
+        * 'Bits per sec: 9600'
+        * 'Data bits: 8'
+        * 'Stop bits: 1'
+        * 'Parity: None'
+        * 'Flow control: none'
+    * Then in session choose serial as the connection type.
+    * Enter your serial line, COMx.
+    * Press open and hit enter. You will now have access to the Cisco MLS
 * **Clear configuration from Cisco Catalyst**
-    *
+    * The first step is to enter privileged - config mode by entering 'enable'
+    * Then write 'write erase' to erase the NVRAM file system and remove all files. Confirm if prompted
+    * Enter, 'reload' and if prompted enter 'no' when asked to save the configuration. Confirm if prompted
+    * If prompted to run setup wizard during reboot enter 'no'
