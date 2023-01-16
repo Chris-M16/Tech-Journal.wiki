@@ -1,0 +1,1 @@
+Create a standalone article on vyos. Make sure you document those commands used during this course of this lab like setting the hostname, interfaces, gateway,dns, nat and dns forwarding Provide a link.
