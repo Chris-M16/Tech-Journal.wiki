@@ -1,6 +1,6 @@
 ## Introduction
 
-* 
+* The goal of this lab was to create a one-liner for various tools that could ping a range of IPs and then output ONLY the IP addresses that were active (returned a ping).
 
 ## Commands
 
