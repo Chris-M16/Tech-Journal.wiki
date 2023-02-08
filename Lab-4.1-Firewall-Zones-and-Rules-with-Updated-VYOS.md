@@ -76,5 +76,5 @@ show configuration commands | grep -v "syslog global\|ntp\|login\|console\|confi
 
 ## Updated VYOS Configuration
 
-* 01
-* mgmt
+* [fw-mgmt-config-week4.txt](https://github.com/Chris-M16/Tech-Journal/blob/33a03f8fc96d01501d36b3325a80b08372876632/SEC-350/fw-mgmt-config-week4.txt)
+* [fw01-conf-week4.txt](https://github.com/Chris-M16/Tech-Journal/blob/33a03f8fc96d01501d36b3325a80b08372876632/SEC-350/fw01-conf-week4.txt)
