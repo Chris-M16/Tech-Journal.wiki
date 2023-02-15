@@ -41,9 +41,7 @@ hydra -l frodo -P mangled.txt 10.0.5.21 -t 4 ssh
 ```
 * -t 4 is needed so that SSH does not time out and crash the brute force attempt.
 
-## Reflection
-* This was a very engaging and fun activity.
+## Issues
 * My biggest issue had to do with bruteforcing via SSH.
     * First off these bruteforce attempts could last up to an hour due to the length of the mangled password lists
     * Second, after waiting up to an hour for a scan to finish you may not get a positive password. I did not get a single password back that was correct for any user via SSH.
-* For future improvement of my own passwords I should make them even longer and more complex. As of now, my passwords are quite strong.
