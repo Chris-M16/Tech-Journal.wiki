@@ -44,4 +44,6 @@ hydra -l frodo -P mangled.txt 10.0.5.21 -t 4 ssh
 ## Issues
 * My biggest issue had to do with bruteforcing via SSH.
     * First off these bruteforce attempts could last up to an hour due to the length of the mangled password lists
-    * Second, after waiting up to an hour for a scan to finish you may not get a positive password. I did not get a single password back that was correct for any user via SSH.
+    * Second, after waiting up to an hour for a scan to finish you may not get a positive password.
+* This issue was solved by persevering. I redid my word lists and remangled them. Afterwards I used hydra to bruteforce. 
+    * The key difference used here was a smaller limit on word size when using CEWL.
