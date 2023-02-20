@@ -54,7 +54,7 @@ ssh-keygen -f [FILENAME]
     * Now SSH onto Jump
     * On Jump create the file, "vi [FILENAME].pub", within the passwordless users .ssh directory, "/home/[USER]/.ssh"
     * Paste the contents of the public key into this new file on Jump.
- 
+* Connecting via SSH to the passwordless user 
 
 * https://linuxize.com/post/how-to-use-scp-command-to-securely-transfer-files/
 * https://serverok.in/wget-print-content-to-screen
