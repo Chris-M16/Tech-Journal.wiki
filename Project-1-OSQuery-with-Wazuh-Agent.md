@@ -1,4 +1,3 @@
-# OSQuery
 ## Purpose
 * OSQuery is a tool that allows you to make SQL queries about your device.
 * This information can range from system information to simple requests like users.
