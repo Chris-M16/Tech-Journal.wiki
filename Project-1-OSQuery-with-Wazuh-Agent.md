@@ -27,6 +27,7 @@ $ sudo yum install osquery
 
 ```
 * Refer to [OSQuery's Download Page](https://osquery.io/downloads/official/5.7.0) for other download options (the above is for RPM Linux).
+* This is the last item that we need to download so we can shut down our firewall again by deleting rule 999 or whatever you set the rule as. This needs to be done to secure your network once again.
 
 ## Basic OSQuery Configuration
 * Once OSQuery has been installed you need to add a config file. We can use the default one provided by making a copy with the proper filename for a OSQuery config file,
