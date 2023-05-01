@@ -128,3 +128,31 @@ output.elasticsearch:
 * Since Winlogbeat is already configured everything should work after restarting it.
 
 ## Rule Creation
+* We created several rules based on the TTPs of the PYSA Ransomware group.
+* We used Kibana and ElasticSearch tools such as KQL and EQL query languages.
+* By studying and understanding the type of activity and associating logs received, we created 4 rules in which to hunt for the specific TTPs of the PYSA Ransomware group.
+* Listed below are the rules we have implemented. Each rule is set to run every 2 minutes with a lookback time of 1 minute.
+
+### Execution Policy Modified
+* Set-ExecutionPolicy cmdlet sets the PowerShell execution policies for Windows computers. This cmdlet is a standard adversarial tool of the Pysa ransomware group. The rule we created operates on Kibana Query Language, with a query that focuses on the process.command_line indexed field. This query is as follows:
+```
+process.command_line: "*powershell.exe*" and process.command_line : "*ExecutionPolicy*"
+```
+
+### Windows Defender 
+* Microsoft Defender, commonly known as windows defender, may be disabled or tampered with, in an attempt to evade detection and conceal malicious behavior. This is also a common TTP of the PYSA Ransomware group. This rule operates on Kibana Query Language and focuses on process names that are directly related to that of Windows Defender. This query is as follows: 
+```
+process.name: "MpCmdRun.exe" and process.command_line : "*GetDeviceTicket*" or process.name: "NisSrv.exe" 
+```
+
+### .zip file created via PowerShell.
+* This rule is set to detect the creation of a zip file with the use of PowerShell. The creation of a ZIP file via Powershell is very suspicious due to there being various GUI options to ZIP a folder or a group of files and almost every normal user will use one of these. Since the PYSA attack is conducted via Powershell scripts they use the Powershell cmdlet in order to zip the files up. This TTP is not an instant threat but it is a very suspicious action. This query is as follows: 
+```
+powershell.command.type: "Cmdlet" and powershell.command.name : "Add-Type" and powershell.command.invocation_details.value : "System.IO.Compression"
+```
+
+### Chisel.exe executed
+Chisel.exe is the application used by PYSA to establish a connection and transfer scripts and zipped files between machines. The Chisel application is just a tunneling tool but it is notoriously used by the PYSA ransomware group. The query is as follows: 
+```
+process.name : Chisel.exe
+```
