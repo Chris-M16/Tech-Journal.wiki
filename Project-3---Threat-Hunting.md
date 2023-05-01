@@ -38,11 +38,93 @@
 * Once all of this has been set up and it is confirmed that they can communicate with each other and the internet you can move on to configuring Elasticsearch.
 
 ## Elasticsearch
+* The following documentation on configuring Elasticsearch comes from the following [website](https://episyche.com/blog/how-to-configure-elasticsearch-and-kibana-setup). (we skipped step 1 of this website's documentation as it was not needed.)
+* We configured Elasticsearch on our Ubuntu Machine and all of the contents in this section will refer to the Ubuntu machine unless stated otherwise.
+* The first step is to import the PGP key. This can be done by running the following command:
+```
+wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo gpg --dearmor -o /usr/share/keyrings/elasticsearch-keyring.gpg
+```
+* The next step is to install the APT repo. To do this run the following:
+```
+sudo apt-get install apt-transport-https
+```
+```
+echo "deb [signed-by=/usr/share/keyrings/elasticsearch-keyring.gpg] https://artifacts.elastic.co/packages/8.x/apt stable main" | sudo tee /etc/apt/sources.list.d/elastic-8.x.list
+```
+* Once this is installed we can update apt-get and install elasticsearch with the following command:
+```
+sudo apt-get update && sudo apt-get install elasticsearch
+```
+* When elasticsearch is done installing it will output something with a header that says **Security autoconfiguration information**. Take a screenshot or copy this output as it provides you with the superuser password and you need this to access elasticsearch.
+* Once elasticsearch is installed we can start the service and enable it with the following commands:
+```
+systemctl enable elasticsearch.service
+```
+```
+systemctl start elasticsearch.service
+```
+* You should now be able to browse to https://localhost:9200 on the Ubuntu machine and you will be prompted with a login window. You should be able to enter the username and password of the superuser and see information about elasticsearch.
+* The next step is to configure elasticsearch in order to access it publicly. To do this you need to edit elasticsearch.yml and update the following lines to look like the ones below:
+    * network.host: 0.0.0.0
+    * http.port: 9200
+* Once those two lines have been updated you can restart the elasticsearch service and it will now be publicly accessible. You can determine if this worked by browsing to elasticsearch using the IP address of the Ubuntu machine using https and port 9200.
 
 ## Kibana
+* The following documentation on configuring Kibana comes from the following [website](https://episyche.com/blog/how-to-configure-elasticsearch-and-kibana-setup).
+* We configured Kibana on our Ubuntu Machine and all of the contents in this section will refer to the Ubuntu machine unless stated otherwise.
+* To install kibana run the following command:
+```
+sudo apt-get update && sudo apt-get install kibana
+```
+* Once Kibana is installed we will run the following commands to start and enable the service:
+```
+systemctl start kibana.service
+systemctl enable kibana.service
+```
+* Once Kibana has been started we need to modify two lines in its config file (kibana.yml) to match those below:
+    * server.host : "0.0.0.0"
+    * server.port : 5601
+* Once these have been updated you need to restart the service
+* Once the service has been restarted you should be able to browse to HTTP://localhost:5601 or you can use the IP address of the Ubuntu machine as opposed to localhost. 
+* When directed to this page you should see a box requesting an enrollment token. To get this enrollment token you need to use the following command in the /usr/share/elasticsearch directory:
+```
+bin/elasticsearch-create-enrollment-token -s kibana
+``` 
+* Copy the token that is generated and paste it into the prompt on the kibana interface in your web browser. Once this is entered kibana will prompt you for a verification code. To get this verification code you need to be in the /usr/share/kibana directory and then run the following command:
+```
+bin/kibana-verification-code
+```
+* Once you get this verification code enter it into the kibana interface. You should now have kibana and elasticsearch configured with each other and should now be able to log in as the superuser given the credentials from the elasticsearch configuration.
 
 ## Winlogbeat
+* We configured Winlogbeat on our Windows Machine and all of the contents in this section will refer to the Windows machine unless stated otherwise.
+* The first step in configuring Winlogbeat is to install it from Elastic's webpage, this can be found [here](https://www.elastic.co/downloads/beats/winlogbeat). 
+* Once Winlogbeat is installed you need to unzip its contents to C:\Program Files\Winlogbeat.
+* Once this has been done you need to update the winlogbeat.yml file to contain the following:
+```
+output.elasticsearch:   
+  hosts: ["https://ELASTICSEARCH_IP_ADDRESS:9200"]   
+  username: "elastic"   
+  password: "SUPERUSER_PASSWORD"  
+  ssl:
+      enabled: true
+      ca_trusted_fingerprint:  "YOUR_FINGERPRINT"
+```
+* This will connect your winlogbeat to your elasticsearch and will send logs to elasticsearch that can be viewed via kibana.
+* In order to confirm that your config works and in order to set it up run the following command from the Winlogbeat directory:
+```
+./winlogbeat setup
+```
+* If that command works properly then you should be able to start the Winlogbeat service and it should startup automatically.
+* Winlogbeat can be configured with various other tools and in various ways to collect more information and in general allows for more customization.
 
 ## Sysmon
+* We opted to add Sysmon to our Windows machine in order to collect more information for wingbeat to ship to elasticsearch. To install sysmon access Microsofts download for Sysmon which can be found [here](https://docs.microsoft.com/en-us/sysinternals/downloads/sysmon).
+* Once this is installed you need to extract its contents to C:\Program Files\Sysmon.
+* Once this is done open Powershell in this directory and run the following:
+```
+.\sysmon.exe -i -accepteula -l -n
+```
+* Since Winlogbeat is already configured everything should work after restarting it.
 
 ## Rule Creation
