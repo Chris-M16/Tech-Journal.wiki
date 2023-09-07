@@ -25,5 +25,6 @@ if(isset($_POST['search'])) {
 * This PHP provides us with a search box that we can input into and it will search rockyou.txt.
 ### Actual Command Injection
 * In order to have a successful command injection it was quite simple. Simply use a semicolon and it will break up the code so that the content after the semicolon is run as a command. 
-* An example can be seen in the image below where I searched for my last name and then provide a semicolon and the command you want to run:
+* An example can be seen in the image below where I searched for my last name and then provide a semicolon and then the command you want to run:
+
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/9956184e-5335-4467-93da-45c631987675)
