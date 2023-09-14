@@ -10,13 +10,7 @@
 * **FILE** = /etc/pam.d/sshd
 * **LINE** = auth required pam_google_authenticator.so nullok
 7. Change two lines in the /etc/ssh/sshd_config file. Uncomment **"ChallengeResponseAuthentication yes"** and Comment **"ChallengeResponseAuthentication no"**.
-8. Add the following line in the following file:
-* **FILE** = /etc/ssh/sshd_config
-* **LINE** = AuthenticationMethods publickey,password publickey,keyboard-interactive
-9. Comment out the following line in the following file:
-* **FILE** = /etc/pam.d/sshd
-* **LINE** = #auth       substack     password-auth
-10. Restart SSH and 2FA should now work when sshing.
+8. Restart SSH and 2FA should now work when sshing.
 
 ## Other SSH Configurations
 ### Disabling SSH connections for the Root user
