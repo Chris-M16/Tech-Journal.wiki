@@ -6,8 +6,7 @@
 3. google-authenticator
 * Answer yes for all prompts.
 4. Scan the QR code and follow directions
-5. sudo nano /etc/pam.d/sshd
-6. Add the following line to the following file 
+5. Add the following line to the following file 
 * **FILE** = /etc/pam.d/sshd
 * **LINE** = auth required pam_google_authenticator.so nullok
 7. Change two lines in the /etc/ssh/sshd_config file. Uncomment **"ChallengeResponseAuthentication yes"** and Comment **"ChallengeResponseAuthentication no"**.
