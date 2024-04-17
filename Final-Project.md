@@ -44,3 +44,19 @@
         * Jump box to database server - successful ssh
         * Web server to Database server - unsuccessful ssh
         * (screenshots of security groups and or NACLs should show that the rules are correct)
+
+## Configuration Steps
+* Create VPC Only with IP CIDR 10.10.0.0/16
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/968df348-fa44-4599-ab71-a8fc29732a38)
+
+* Create a Public Subnet with IP 10.10.10.0/24 and a Private Subnet 10.10.15.0/24
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/23ecd254-ba20-475f-959a-17ffe75361d6)
+
+* Create an Internet Gateway, and attach it to VPC.
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/10cac5ee-c0e0-4513-8618-64b17d53a584)
+
+* 
+
+
+## Submission
+
