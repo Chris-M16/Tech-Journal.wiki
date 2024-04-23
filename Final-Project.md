@@ -1,3 +1,5 @@
+CONFIRM SUBNET PORTION (either 2 for web and jump or 1 shared)
+
 # Final Project Lab - Part 1
 **Objectives:** Build a LAMP Stack in which the Database (MySQL) is on a separate server on a private subnet from the web server
 
@@ -54,6 +56,51 @@
 
 * Create an Internet Gateway, and attach it to VPC.
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/10cac5ee-c0e0-4513-8618-64b17d53a584)
+
+* Allocate a new Elastic IP
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/24f3769c-cf17-4d3c-a7df-1d6bc57109cc)
+
+* Create a NAT Gateway and associate with Public Subnet
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/e3d2982a-9cc2-4d86-98c4-2fda1fafb8a5)
+
+* Create two Route tables, one for Public and one for Private. Associate both with final VPC.
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/8cd9fa4c-66dd-4397-b325-8344b083115c)
+
+* Associate the corresponding Route Table with each Subnet
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/e0e8a69c-f54f-4a66-bf56-0cd05556f316)
+
+* Configure Routing for Private Subnet
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/e560cb8c-efdb-40c2-b4d4-7075a8419973)
+
+* Configure Routing for Public Subnet
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/a8185ce8-6ee3-42c2-a27c-015e37881b79)
+
+* Created and Configured the following EC2 instances:
+    * final-Web (Final VPC, Final Public Subnet, auto-assign public IP)
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/f165eac1-1f18-4acc-8fd8-eabeafa28c86)
+
+    * final-Jumpbox (Final VPC, Final Public Subnet, auto-assign public IP)
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/6bf302ee-995f-428b-bfce-14378aeb7905)
+
+    * final-MySQL (Final VPC, Final Private Subnet, disable auto-assign public IP)
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/6bcc5c87-8729-478e-b744-64b3a5d91f81)
+
+==============================================================================================================
+* Configured Security Groups (Name, VPC, rules):
+    * Public Subnet Security Group (HTTP only to Web Public IP & SSH only allowed to Jumpbox Public IP)
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/856b73fa-713e-4849-81e0-d67b57c560cf)
+
+    * Private Subnet Security Group (ssh from Jumpbox Private IP only)
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/e7810a9b-6e68-4797-ac03-ac998e6c358c)
+
+* Update the Security Group on the EC2 instances previously Created
+    * Public Subnet:
+        * final-Web
+        * final-Jumpbox
+    * Private Subnet:
+        * final-MySQL
+
+==================================================================================================================
 
 * 
 
