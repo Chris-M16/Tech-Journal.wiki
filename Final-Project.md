@@ -1,3 +1,6 @@
+<details>
+<summary>Click to view Final Project Lab - Part 1</summary>
+
 # Final Project Lab - Part 1
 **Objectives:** Build a LAMP Stack in which the Database (MySQL) is on a separate server on a private subnet from the web server
 
@@ -178,6 +181,9 @@ sudo systemctl restart apache2
 ```
 
 * Finish the setup in a browser by browsing to the Web instances public IP.
+</details>
+<details>
+<summary> Click to view Screenshots for Submission </summary>
 
 ## Submission
 ### Part 1
@@ -212,3 +218,4 @@ sudo systemctl restart apache2
 * final-MySQL's Security Group:
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/75b8c9f4-27b6-4922-8689-6859317af072)
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/e608796a-18c6-4f2e-a50d-111483973eef)
+</details>
