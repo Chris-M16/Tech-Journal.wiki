@@ -101,6 +101,9 @@
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/75b8c9f4-27b6-4922-8689-6859317af072)
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/e608796a-18c6-4f2e-a50d-111483973eef)
 
+* Associate Elastic IPs to Web instance and Jumpbox Instance
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/df9295c3-14c5-4f0f-915e-fcf9fb040d11)
+
 
 ### Configuring LAMP Stack
 * On the MySQL Ubuntu instance:
