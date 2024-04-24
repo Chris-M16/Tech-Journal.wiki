@@ -108,7 +108,8 @@ sudo apt-get upgrade
 sudo apt-get install mariadb-server
 ```
 
-    * Configure MySQL Server by running the following (may need to set the root users password before moving forward):
+
+* Configure MySQL Server by running the following (may need to set the root users password before moving forward):
 
 ```
 mysql -u root -p
@@ -122,7 +123,8 @@ FLUSH PRIVILEGES;
 exit
 ```
 
-    * Find the line in the following file that says bind-address and set it to 0.0.0.0 /etc/mysql/mysql.conf.d/mysqld.cnf
+
+* Find the line in the following file that says bind-address and set it to 0.0.0.0 /etc/mysql/mysql.conf.d/mysqld.cnf
 
 * On the Web Ubuntu Server:
     * Run the following commands to install all the packages needed:
@@ -138,7 +140,8 @@ sudo apt-get install php-mysqlnd
 sudo apt-get install mariadb-client
 ```
 
-    * Run the following to install Wordpress:
+
+* Run the following to install Wordpress:
 ```
 wget http://wordpress.org/latest.tar.gz
 tar xzvf latest.tar.gz
@@ -149,7 +152,8 @@ cd /var/www/html
 cp wp-config-sample.php wp-config.php
 ```
 
-    * Edit wp-config.php to have the appropriate information that was configured on the mysql server (DB_NAME,DB_USER,DB_PASSWORD,DB_HOST)
+* Edit wp-config.php to have the appropriate information that was configured on the mysql server (DB_NAME,DB_USER,DB_PASSWORD,DB_HOST)
+
 ```
 /** The name of the database for WordPress */
 define( 'DB_NAME', 'wordpress' );
@@ -163,19 +167,48 @@ define( 'DB_PASSWORD', 'XXXXXXXX' );
 /** Database hostname */
 define( 'DB_HOST', '<private_ip_of_MySQL_Server>' );
 ```
-
-    * Delete the index.html file so Wordpress takes proper control. 
+* Delete the index.html file so Wordpress takes proper control. 
 ```
 rm /var/www/html/index.html
 rm /usr/share/apache2/default-ste/index.html
 ```
-
-    * Restart Apache and everything should work
+* Restart Apache and everything should work
 ```
 sudo systemctl restart apache2
 ```
 
-    * Finish the setup in a browser by browsing to the Web instances public IP.
+* Finish the setup in a browser by browsing to the Web instances public IP.
 
 ## Submission
+### Part 1
+* Screenshot of working application
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/8b4d2b4c-fd5a-4a83-8314-2652b24c5393)
 
+* Web Server (pub subnet) - successful netcat to Database Server on tcp/3306
+
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/55f90a1d-575a-4629-aa8a-e817e2728a5f)
+
+* Jump Box (pub subnet) - Unsuccessful netcat to Database server on tcp/3306 (screenshot shows 22 (ssh) working as well)
+
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/a5c13203-7aae-48db-ab56-4217d4ad4559)
+
+* Jump box to database server - successful ssh
+
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/828545c1-d6de-4612-9a70-51f02f299a97)
+
+* Web server to Database server - unsuccessful ssh
+
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/33d313f4-8e7a-4d99-b351-34d0a52f3dad)
+
+**screenshots of security groups**
+* final-Web's Security Group:
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/f2e42b1d-7f5f-40ef-9af4-cb03a3879799)
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/3ccefb44-2fad-410a-bb98-294e0d5f15d5)
+
+* final-Jumpbox's Security Group:
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/451614bf-05be-4aec-b013-cb322e2eb1b9)
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/56f1831f-e33c-4faa-954d-cdfbf0730ca8)
+
+* final-MySQL's Security Group:
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/75b8c9f4-27b6-4922-8689-6859317af072)
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/e608796a-18c6-4f2e-a50d-111483973eef)
