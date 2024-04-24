@@ -1,4 +1,5 @@
 CONFIRM SUBNET PORTION (either 2 for web and jump or 1 shared)
+Changed Security outbound for private (fix for accessing web) - allows traffic outbound
 
 # Final Project Lab - Part 1
 **Objectives:** Build a LAMP Stack in which the Database (MySQL) is on a separate server on a private subnet from the web server
@@ -75,7 +76,7 @@ CONFIRM SUBNET PORTION (either 2 for web and jump or 1 shared)
 * Configure Routing for Public Subnet
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/a8185ce8-6ee3-42c2-a27c-015e37881b79)
 
-* Created and Configured the following EC2 instances:
+* Created and Configured the following EC2 instances (use Ubuntu for Web and MySQL):
     * final-Web (Final VPC, Final Public Subnet, auto-assign public IP)
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/f165eac1-1f18-4acc-8fd8-eabeafa28c86)
 
@@ -85,7 +86,6 @@ CONFIRM SUBNET PORTION (either 2 for web and jump or 1 shared)
     * final-MySQL (Final VPC, Final Private Subnet, disable auto-assign public IP)
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/6bcc5c87-8729-478e-b744-64b3a5d91f81)
 
-==============================================================================================================
 * Configured Security Groups (Name, VPC, rules):
     * Public Subnet Security Group (HTTP only to Web Public IP & SSH only allowed to Jumpbox Public IP)
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/856b73fa-713e-4849-81e0-d67b57c560cf)
@@ -95,15 +95,90 @@ CONFIRM SUBNET PORTION (either 2 for web and jump or 1 shared)
 
 * Update the Security Group on the EC2 instances previously Created
     * Public Subnet:
-        * final-Web
-        * final-Jumpbox
+        * final-Web's Security Group:
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/f2e42b1d-7f5f-40ef-9af4-cb03a3879799)
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/3ccefb44-2fad-410a-bb98-294e0d5f15d5)
+
+        * final-Jumpbox's Security Group:
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/451614bf-05be-4aec-b013-cb322e2eb1b9)
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/56f1831f-e33c-4faa-954d-cdfbf0730ca8)
+
     * Private Subnet:
-        * final-MySQL
+        * final-MySQL's Security Group:
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/75b8c9f4-27b6-4922-8689-6859317af072)
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/e608796a-18c6-4f2e-a50d-111483973eef)
 
-==================================================================================================================
 
-* 
+### Configuring LAMP Stack
+* On the MySQL Ubuntu instance:
+    * Run the following to install MySQL
+```
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install mariadb-server
+```
+    * Configure MySQL Server by running the following (may need to set the root users password before moving forward):
+```
+mysql -u root -p
+```
+```
+CREATE DATABASE wordpress;
+CREATE USER wordpressuser@<private_ip_to_Web_server> IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON wordpress.* TO wordpressuser@<private_ip_to_Web_server>;
+FLUSH PRIVILEGES;
+exit
+```
+    * Find the line in the following file that says bind-address and set it to 0.0.0.0 /etc/mysql/mysql.conf.d/mysqld.cnf
 
+* On the Web Ubuntu Server:
+    * Run the following commands to install all the packages needed:
+```
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install apache2
+sudo systemctl enable apache2
+sudo systemctl start apache2
+sudo apt-get install php
+sudo apt-get install php-gd
+sudo apt-get install php-mysqlnd
+sudo apt-get install mariadb-client
+```
+    * Run the following to install Wordpress:
+```
+wget http://wordpress.org/latest.tar.gz
+tar xzvf latest.tar.gz
+sudo rsync -avP ~/wordpress/ /var/www/html/
+sudo mkdir /var/www/html/wp-content/uploads
+sudo chown -R www-data:www-data /var/www/html/*
+cd /var/www/html
+cp wp-config-sample.php wp-config.php
+```
+
+    * Edit wp-config.php to have the appropriate information that was configured on the mysql server (DB_NAME,DB_USER,DB_PASSWORD,DB_HOST)
+```
+/** The name of the database for WordPress */
+define( 'DB_NAME', 'wordpress' );
+
+/** Database username */
+define( 'DB_USER', 'wordpressuser' );
+
+/** Database password */
+define( 'DB_PASSWORD', 'XXXXXXXX' );
+
+/** Database hostname */
+define( 'DB_HOST', '<private_ip_of_MySQL_Server>' );
+```
+
+    * Delete the index.html file so Wordpress takes proper control. 
+```
+rm /var/www/html/index.html
+rm /usr/share/apache2/default-ste/index.html
+```
+    * Restart Apache and everything should work
+```
+sudo systemctl restart apache2
+```
+    * Finish the setup in a browser by browsing to the Web instances public IP.
 
 ## Submission
 
