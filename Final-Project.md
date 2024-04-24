@@ -107,10 +107,13 @@ sudo apt-get update
 sudo apt-get upgrade
 sudo apt-get install mariadb-server
 ```
+
     * Configure MySQL Server by running the following (may need to set the root users password before moving forward):
+
 ```
 mysql -u root -p
 ```
+
 ```
 CREATE DATABASE wordpress;
 CREATE USER wordpressuser@<private_ip_to_Web_server> IDENTIFIED BY 'password';
@@ -118,6 +121,7 @@ GRANT ALL PRIVILEGES ON wordpress.* TO wordpressuser@<private_ip_to_Web_server>;
 FLUSH PRIVILEGES;
 exit
 ```
+
     * Find the line in the following file that says bind-address and set it to 0.0.0.0 /etc/mysql/mysql.conf.d/mysqld.cnf
 
 * On the Web Ubuntu Server:
@@ -133,6 +137,7 @@ sudo apt-get install php-gd
 sudo apt-get install php-mysqlnd
 sudo apt-get install mariadb-client
 ```
+
     * Run the following to install Wordpress:
 ```
 wget http://wordpress.org/latest.tar.gz
@@ -164,10 +169,12 @@ define( 'DB_HOST', '<private_ip_of_MySQL_Server>' );
 rm /var/www/html/index.html
 rm /usr/share/apache2/default-ste/index.html
 ```
+
     * Restart Apache and everything should work
 ```
 sudo systemctl restart apache2
 ```
+
     * Finish the setup in a browser by browsing to the Web instances public IP.
 
 ## Submission
