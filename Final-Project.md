@@ -1,6 +1,3 @@
-CONFIRM SUBNET PORTION (either 2 for web and jump or 1 shared)
-Changed Security outbound for private (fix for accessing web) - allows traffic outbound
-
 # Final Project Lab - Part 1
 **Objectives:** Build a LAMP Stack in which the Database (MySQL) is on a separate server on a private subnet from the web server
 
