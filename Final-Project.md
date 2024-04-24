@@ -83,14 +83,7 @@
     * final-MySQL (Final VPC, Final Private Subnet, disable auto-assign public IP)
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/6bcc5c87-8729-478e-b744-64b3a5d91f81)
 
-* Configured Security Groups (Name, VPC, rules):
-    * Public Subnet Security Group (HTTP only to Web Public IP & SSH only allowed to Jumpbox Public IP)
-![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/856b73fa-713e-4849-81e0-d67b57c560cf)
-
-    * Private Subnet Security Group (ssh from Jumpbox Private IP only)
-![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/e7810a9b-6e68-4797-ac03-ac998e6c358c)
-
-* Update the Security Group on the EC2 instances previously Created
+* Configured Security Groups and Updated the Security Group on the EC2 instances previously Created to use these new ones
     * Public Subnet:
         * final-Web's Security Group:
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/f2e42b1d-7f5f-40ef-9af4-cb03a3879799)
