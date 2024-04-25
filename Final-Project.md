@@ -185,6 +185,82 @@ sudo systemctl restart apache2
 
 * Finish the setup in a browser by browsing to the Web instances public IP.
 </details>
+
+<details>
+<summary>Click to view Final Project Lab - Part 2</summary>
+
+# Final Project Lab - Part 2
+**Objective:** Enhance monitoring, auditing, and security in your environment with CloudWatch, CloudTrail and TLS
+
+## Requirements
+*CloudWatch for Instance Metrics
+    * Detailed monitoring for Web and DB instances
+    * Basic Monitoring for JumpBox
+* CloudWatch Alarms
+    * Set CloudWatch Alarms for instance thresholds
+* CloudTrail for AWS auditing
+    * Configure Cloudtrail to audit Management and Insight Events
+    * Log CloudTrail to CloudWatch
+
+## Steps:
+* Configure CloudWatch for Instance Monitoring
+    * Lab 9-1 is a good resource
+    * Configure CloudWatch for Instance Metrics:
+        * Detailed monitoring for Web and DB instances
+        * Basic Monitoring for JumpBox
+    * Research and configure useful CloudWatch Alarms.  
+        * Create 3 potentially useful alarms.  For example, CPU Utilization over a certain threshold, EBS volume usage, Network stats.
+    * Collect Screenshots from CloudWatch dashboard showing metrics
+    * Collect Screenshots showing the configured alarms (you do not need to generate an alarm - but they should be configured)
+        * For example, you can have an alarm for CPUUtilization over 70% - but do not need to force your instance into an alarm state
+* Configure CloudTrail for AWS auditing
+    * Lab 12-1 will be a good resource
+    * Configure Cloudtrail to audit Management and Insight Events
+    * (Don't enable Logging of  CloudTrail to CloudWatch)
+    * Collect Screenshots showing CloudTrail auditing events in in the S3 bucket files and explain what the log entries mean
+
+## Configuration Steps
+* Enabling Detailed Monitoring on Web and DB using the following steps:
+    * In the EC2 Console navigation pane, choose Instances.
+
+    * Select your instance and choose Actions, Monitor and Troubleshoot, Manage detailed monitoring.
+
+    * On the Detailed monitoring detail page, for Detailed monitoring, select the Enable check box.
+
+    * Choose Save.
+
+
+* Creating Alarms
+    * Select the instance and choose Actions, Monitoring and Troubleshoot, Manage CloudWatch alarms.
+
+    * On the Manage CloudWatch alarms detail page configure the Alarm
+
+    * The following shows the configuration used for my three alarms. I created an alarm for each instance with the same settings.
+
+        * High CPU
+            * Average CPUUtilization >= 85%
+        * High Network Out
+            * Average Network Out >= 600000 bytes
+        * High Network In
+            * Average Network In >= 1000000 bytes
+
+* The following screenshot shows the CloudWatch Dashboard Metrics for all of the mentioned Thresholds above and for each instance.
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/ae742154-d1f9-423e-9f90-7c2c299563b1)
+
+* The following is a screenshot of each of my instances with the above rules:
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/cbf87e7a-c9c2-4683-8eb6-b8facbeff116)
+
+* To configure CloudTrail, enter a name, create a new bucket, disable log file SSE-KMS encryption, add a unique tag to help with future searches, Choose log events, event type (management and insight events), management (read and write), insights (API call rate and API error rate).
+* The following screenshot shows CloudTrail outputting logs to the S3 bucket it created.
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/d0dc3804-2e1a-4e47-b678-a6c010811729)
+
+* The following screenshot shows one of the entries being stored in the S3 bucket.
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/90e41c37-7d96-4a41-acbb-e6491645f1cc)
+
+* The logs in the above screenshot are from various AWS API calls being made by different services or users within the AWS environment. This specific file contains a variety of events taking various actions within the AWS environment. Some of these access S3 bucket configurations, manage CloudTrail settings, and query metrics and logs. Each of these events provides details about the user identity, request parameters, and additional event data, facilitating auditing and troubleshooting efforts.
+
+</details>
+
 <details>
 <summary> Click to view Screenshots for Submission </summary>
 
@@ -221,4 +297,21 @@ sudo systemctl restart apache2
 * final-MySQL's Security Group:
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/75b8c9f4-27b6-4922-8689-6859317af072)
 ![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/e608796a-18c6-4f2e-a50d-111483973eef)
+
+## Part 2
+* The following screenshot shows the CloudWatch Dashboard Metrics for all of the mentioned Thresholds above and for each instance.
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/ae742154-d1f9-423e-9f90-7c2c299563b1)
+
+* The following is a screenshot of each of my Alarms:
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/cbf87e7a-c9c2-4683-8eb6-b8facbeff116)
+
+* The following screenshot shows CloudTrail outputting logs to the S3 bucket it created.
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/d0dc3804-2e1a-4e47-b678-a6c010811729)
+
+* The following screenshot shows one of the entries being stored in the S3 bucket.
+![image](https://github.com/Chris-M16/Tech-Journal/assets/71295173/90e41c37-7d96-4a41-acbb-e6491645f1cc)
+
+
+* Artifact logs explanation:
+    * The logs in the above screenshot are from various AWS API calls being made by different services or users within the AWS environment. This specific file contains a variety of events taking various actions within the AWS environment. Some of these access S3 bucket configurations, manage CloudTrail settings, and query metrics and logs. Each of these events provides details about the user identity, request parameters, and additional event data, facilitating auditing and troubleshooting efforts.
 </details>
